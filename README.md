@@ -13,7 +13,7 @@ Each skill asks you a few questions before it writes code, such as what kind of 
 
 ## Install
 
-Run it in your project's folder:
+The `skills` CLI needs Node.js 22.20 or later. Run this in your project's folder:
 
 ```bash
 npx skills add mostrajs/skills
@@ -30,3 +30,7 @@ Add `-a claude-code` or another agent to target one agent, and `-g` to install f
 ## Docs
 
 The skills follow the [Mostra docs](https://mostrajs.com/docs/cms) and [tutorials](https://mostrajs.com/tutorials), and fetch their pages when a task needs the details.
+
+## License
+
+MIT
