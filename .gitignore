@@ -1,0 +1,10 @@
+# Local agent files
+.agents
+.claude
+.codex
+
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules
