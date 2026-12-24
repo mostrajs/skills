@@ -48,8 +48,8 @@ A collection is one entry of `collections`:
     sections: [{ key: "post", fields: ["title", "slug"] }],
   },
   fields: {
-    title: { type: "text", label: "Title", serverValidation: z.string() },
-    slug: { type: "slug", label: "Slug", from: "title" },
+    title: { type: FieldType.TEXT, label: "Title", serverValidation: z.string() },
+    slug: { type: FieldType.SLUG, label: "Slug", from: "title" },
   },
 }
 ```
@@ -79,7 +79,7 @@ A singleton is a collection with `singleton: true`. It holds one document, such 
 - **No drafts.** Every save goes live at once, so `drafts: true` stops the config.
 - **Sections.** Each section needs a `label`, and its `key` takes lowercase letters, digits, `_` and `-` only, as it is part of an address.
 - **Section editing.** A section opens in a drawer by default, or on a page. `admin.md`, "Where a document is edited", explains the choices.
-- **One section at a time.** A save checks the required fields of the section it saves, so editors fill in the sections in any order. `validationScope: "document"` works only when every required field is edited in one place, and a rule over fields of several sections must take `null` for each of them.
+- **One section at a time.** A save checks the required fields of the section it saves, so editors fill in the sections in any order. `validationScope: ValidationScopeMode.DOCUMENT` works only when every required field is edited in one place, and a rule over fields of several sections must take `null` for each of them.
 - **Required columns.** In a singleton of several sections, a column that cannot be empty stops the config, as it would block the first save of every other section. Make the column nullable and keep the field's `serverValidation`. A field with a `defaultValue` needs no change.
 - **The first save creates the document.** Until then, the storefront reads no document.
 - **Blocks.** A singleton holds areas as any collection does, with the same relations in the area model, as `blocks.md` says. An editor can add blocks before the first save, which creates the document with them.
