@@ -21,7 +21,7 @@ The config lists the foreign key, `category_id`, as a field:
 ```ts
 // in the page collection's fields
 category_id: {
-  type: "relationship",
+  type: FieldType.RELATIONSHIP,
   relationTo: "category",
   label: "Category",
 },

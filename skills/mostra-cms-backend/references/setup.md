@@ -55,6 +55,14 @@ module.exports = defineConfig({
 
 When `modules` or `plugins` already exist, add the entries to them.
 
+A key that takes one of a fixed set of values takes a member of an enum from `@mostrajs/cms`, never the bare string: `FieldType` for a field's `type`, `LayoutNodeType` for a layout node's `type`, `ActionType` for an action's `type`, and `EditMode`, `ValidationScopeMode`, `ColumnPosition` and `MediaStore` for `edit`, `validationScope`, `position` and `stores`. The config's types refuse the string.
+
+```ts
+import { FieldType, MediaStore } from "@mostrajs/cms"
+
+cover: { type: FieldType.MEDIA, label: "Cover", stores: MediaStore.ID }
+```
+
 ## Fields the Store API allows
 
 The plugin builds each collection's list of what `fields` may select from the config, so a new field is selectable with no middleware:
