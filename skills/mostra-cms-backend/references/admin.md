@@ -75,7 +75,7 @@ import "./cms/cms-extensions"
 ```
 
 - **An options hook** gives a `combobox` or a relationship field its options, as `options: { hook: "<name>" }`. It takes the stored value and returns the options with the state of the fetch. `useComboboxData` from `@medusajs/dashboard/hooks` returns that shape, with search and pages. A relationship's hook lists the target collection's documents, from the plugin's Admin route `GET /admin/cms/collections/<collection>/documents` or a route of the project's.
-- **A field component** draws one field or several, through a `{ type: "component", component: "<name>", fields: [...] }` node. It writes one value per field, of the field's type, and the server checks them as any other value. Pass `disabled` to every input, as the plugin locks the form while a save runs.
+- **A field component** draws one field or several, through a `{ type: "component", component: "<name>", fields: [...] }` node. Its props hold each field under its key: `values`, `fieldConfigs` with the label and the rules, `errors` and `inputProps`. [Field components](https://mostrajs.com/docs/cms/field-components.md) lists them. It writes one value per field, of the field's type, and the server checks them as any other value. Pass `disabled` to every input, as the plugin locks the form while a save runs.
 - **Names that start with `mostra:`** belong to the plugin, and neither function registers one.
 - **Styles.** Use the components of `@medusajs/ui` and the dashboard, which match the Admin.
 
