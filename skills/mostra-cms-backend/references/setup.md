@@ -55,12 +55,12 @@ module.exports = defineConfig({
 
 When `modules` or `plugins` already exist, add the entries to them.
 
-A key that takes one of a fixed set of values takes a member of an enum from `@mostrajs/cms`, never the bare string: `FieldType` for a field's `type`, `LayoutNodeType` for a layout node's `type`, `ActionType` for an action's `type`, and `EditMode`, `ValidationScopeMode`, `ColumnPosition` and `MediaStore` for `edit`, `validationScope`, `position` and `stores`. The config's types refuse the string.
+A key that takes one of a fixed set of values takes a member of an enum from `@mostrajs/cms`, never the bare string: `FieldType` for a field's `type`, `LayoutNodeType` for a layout node's `type`, `ActionType` for an action's `type`, and `EditMode`, `ValidationScopeMode`, `ColumnPosition` and `MediaReference` for `edit`, `validationScope`, `position` and `stores`. The config's types refuse the string.
 
 ```ts
-import { FieldType, MediaStore } from "@mostrajs/cms"
+import { FieldType, MediaReference } from "@mostrajs/cms"
 
-cover: { type: FieldType.MEDIA, label: "Cover", stores: MediaStore.ID }
+cover: { type: FieldType.MEDIA, label: "Cover", stores: MediaReference.ID }
 ```
 
 ## Fields the Store API allows
