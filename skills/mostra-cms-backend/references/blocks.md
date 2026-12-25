@@ -59,9 +59,9 @@ blocks: [
     model: ContentBlockHero,
     labels: { singular: "Hero", plural: "Heroes" },
     fields: {
-      title: { type: FieldType.TEXT, label: "Title", serverPublishValidation: z.string() },
-      cta_label: { type: FieldType.TEXT, label: "Button label" },
-      cta_href: { type: FieldType.URL, label: "Button link" },
+      title: { type: "text", label: "Title", serverPublishValidation: z.string() },
+      cta_label: { type: "text", label: "Button label" },
+      cta_href: { type: "url", label: "Button link" },
     },
   },
 ],

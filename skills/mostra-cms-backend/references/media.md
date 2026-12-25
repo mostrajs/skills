@@ -11,10 +11,10 @@ How to add files to content, and where the files are stored. The full keys and e
 
 | Holds | Column | Config |
 | --- | --- | --- |
-| One file | `model.text().nullable()` | `{ type: FieldType.MEDIA, label, stores: MediaReference.ID }` |
-| Several files | `model.array().nullable()` | `{ type: FieldType.MEDIA, label, stores: MediaReference.ID, multiple: true, max: 6 }` |
+| One file | `model.text().nullable()` | `{ type: "media", label, stores: "id" }` |
+| Several files | `model.array().nullable()` | `{ type: "media", label, stores: "id", multiple: true, max: 6 }` |
 
-- **`stores`** is `MediaReference.ID` or `MediaReference.URL`, one the provider can read. Store ids when you can: an id survives a change of domain or CDN.
+- **`stores`** is `"id"` or `"url"`, one the provider can read. Store ids when you can: an id survives a change of domain or CDN.
 - **`multiple`** keeps the files in the order the editor puts them, and `max` limits how many.
 - **`admin.mimeTypes`** narrows what the field's picker offers, such as `["application/pdf"]`. Without it, the picker takes JPG, PNG and WebP. The server's rule comes from the provider.
 - **Required** is a schema: `z.string()` for one file, `z.array(z.string())` for several.
@@ -51,7 +51,7 @@ export const cmsConfig = defineConfig({
 - **`maxFileSize`** in bytes, 10 MB by default.
 - **`mimeTypes`**, exact or `type/*`, which the server enforces on every upload. Without it, any type passes.
 - **`publicUrl`**, an address or a function of the encoded file key. Set it when the bucket or the CDN serves files publicly. Without it, S3 answers a signed URL that expires after an hour and changes on every read, and a storefront that caches images shows broken ones. Leave it out for a private bucket, where every built URL answers `403`.
-- **It stores only ids,** so its fields take `stores: MediaReference.ID`.
+- **It stores only ids,** so its fields take `stores: "id"`.
 - **It cannot be searched,** as the File Module finds a file by its key only. The Admin then offers upload, with no library to pick from. A library needs a provider of your own.
 
 ### A provider of your own
@@ -61,7 +61,7 @@ Write one when the files live where the File Module does not reach, such as a mo
 | Member | Required | What it does |
 | --- | --- | --- |
 | `static identifier` | yes | A name for logs and errors |
-| `static stores` | yes | What a field may store: `[MediaReference.ID]`, `[MediaReference.URL]` or both |
+| `static stores` | yes | What a field may store: `["id"]`, `["url"]` or both |
 | `static validateOptions(options)` | no | Throws when the options are wrong, when the plugin reads the config. Default: any options pass |
 | `get maxFileSize()` | yes | The largest upload, in bytes |
 | `get mimeTypes()` | no | The types an upload may have. Default: any |

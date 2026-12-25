@@ -4,22 +4,22 @@ How to configure the fields of a collection or a block. A relationship field is 
 
 ## Choose the type
 
-A field's `type`, a member of `FieldType`, must fit its column. The plugin refuses a field whose column has another type.
+A field's `type` must fit its column. The plugin refuses a field whose column has another type.
 
 | `type` | Column | For |
 | --- | --- | --- |
-| `FieldType.TEXT`, `FieldType.TEXTAREA` | `model.text()` | one line, or several |
-| `FieldType.NUMBER` | `model.number()`, `model.float()` or `model.bigNumber()` | a number |
-| `FieldType.BOOLEAN` | `model.boolean()` | a switch |
-| `FieldType.DATE` | `model.dateTime()` | a date, as ISO text in schemas and the APIs |
-| `FieldType.SELECT` | `model.text()` or `model.enum([...])` | a few fixed options |
-| `FieldType.COMBOBOX` | `model.text()` or `model.enum([...])`, or `model.array()` with `multiple: true` | many options, searched as the editor types, from a list or a hook |
-| `FieldType.TEXT_LIST` | `model.array()` | a list of texts, as chips |
-| `FieldType.SLUG` | `model.text()` | the last part of a URL, filled from another field |
-| `FieldType.URL` | `model.text()` | a link, checked against a link policy |
-| `FieldType.RICHTEXT` | `model.text()`, not `.searchable()` | formatted text, stored as JSON |
-| `FieldType.MEDIA` | `model.text()`, or `model.array()` with `multiple: true` | files, as `media.md` says |
-| `FieldType.RELATIONSHIP` | the foreign key of a `belongsTo`, or the ids of a `manyToMany` | other documents, as `relationships.md` says |
+| `"text"`, `"textarea"` | `model.text()` | one line, or several |
+| `"number"` | `model.number()`, `model.float()` or `model.bigNumber()` | a number |
+| `"boolean"` | `model.boolean()` | a switch |
+| `"date"` | `model.dateTime()` | a date, as ISO text in schemas and the APIs |
+| `"select"` | `model.text()` or `model.enum([...])` | a few fixed options |
+| `"combobox"` | `model.text()` or `model.enum([...])`, or `model.array()` with `multiple: true` | many options, searched as the editor types, from a list or a hook |
+| `"text_list"` | `model.array()` | a list of texts, as chips |
+| `"slug"` | `model.text()` | the last part of a URL, filled from another field |
+| `"url"` | `model.text()` | a link, checked against a link policy |
+| `"richtext"` | `model.text()`, not `.searchable()` | formatted text, stored as JSON |
+| `"media"` | `model.text()`, or `model.array()` with `multiple: true` | files, as `media.md` says |
+| `"relationship"` | the foreign key of a `belongsTo`, or the ids of a `manyToMany` | other documents, as `relationships.md` says |
 
 ## Required fields
 
@@ -30,7 +30,7 @@ A field's Zod schemas decide whether it must be filled. An empty field reaches a
 - **A format rule** that must let a draft stay empty ends with `.nullish()`, such as `z.string().max(70).nullish()`.
 - **A message of your own** goes in the schema: `z.string({ error: "Add a title" })`. The default is `Required`.
 
-A save checks the required fields of the sections it changes, not of the whole document. `validationScope: ValidationScopeMode.DOCUMENT` on the collection makes every save check everything, for a storefront that cannot show an incomplete document. Publishing always checks the whole document.
+A save checks the required fields of the sections it changes, not of the whole document. `validationScope: "document"` on the collection makes every save check everything, for a storefront that cannot show an incomplete document. Publishing always checks the whole document.
 
 ## Rules over several fields
 
