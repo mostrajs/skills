@@ -55,13 +55,13 @@ module.exports = defineConfig({
 
 When `modules` or `plugins` already exist, add the entries to them.
 
-A key that takes one of a fixed set of values takes a member of an enum from `@mostrajs/cms`, never the bare string: `FieldType` for a field's `type`, `LayoutNodeType` for a layout node's `type`, `ActionType` for an action's `type`, and `EditMode`, `ValidationScopeMode`, `ColumnPosition` and `MediaReference` for `edit`, `validationScope`, `position` and `stores`. The config's types refuse the string.
+A key that takes one of a fixed set of values, such as `type`, `edit`, `position`, `validationScope` or `stores`, takes it as text, and the config's types refuse any other:
 
 ```ts
-import { FieldType, MediaReference } from "@mostrajs/cms"
-
-cover: { type: FieldType.MEDIA, label: "Cover", stores: MediaReference.ID }
+cover: { type: "media", label: "Cover", stores: "id" }
 ```
+
+Fields in a constant of their own need `satisfies Record<string, FieldConfig>`, with the type from `@mostrajs/cms`, as TypeScript otherwise reads `"media"` as any `string`.
 
 ## Fields the Store API allows
 
