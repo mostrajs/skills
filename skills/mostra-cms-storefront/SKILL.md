@@ -5,7 +5,7 @@ description: "Read and render @mostrajs/cms content in a storefront: the Store A
 
 # Mostra CMS storefront
 
-Mostra serves published content to a storefront through its Store API, under `/store/cms`, and ships renderers for rich text that run without Medusa. This skill is how to read that content and show it in any JavaScript storefront, such as Next.js, Astro or a React app. The docs at `https://mostrajs.com/docs/cms` hold every route and option, and the references below say when to read which page.
+Mostra serves published content to a storefront through its Store API, under `/store/cms`, and its editor's package ships renderers for rich text that run without Medusa. This skill is how to read that content and show it in any JavaScript storefront, such as Next.js, Astro or a React app. The docs at `https://mostrajs.com/docs/cms` hold every route and option, and the references below say when to read which page.
 
 ## When to use
 
@@ -17,7 +17,7 @@ Mostra serves published content to a storefront through its Store API, under `/s
 
 | Topic | Reference |
 | --- | --- |
-| The package, the SDK client, data functions, what the Store API serves, errors, caching | `references/setup.md` |
+| The packages, the SDK client, data functions, what the Store API serves, errors, caching | `references/setup.md` |
 | Collections, singletons included: the routes, `fields`, pagination, order, filters | `references/collections.md` |
 | Blocks and areas: block paths, the relations limit, rendering blocks | `references/blocks.md` |
 | Fields: empty values, what each type answers, links, products and categories, rich text | `references/fields.md` |
@@ -42,7 +42,7 @@ Read the storefront before you ask, and ask only what the request and the code d
 4. **Look for a tutorial** in the [Tutorials](#tutorials) table that covers the request. When one does, fetch its `.md` and follow its storefront steps.
 5. **Write the data functions** as `references/setup.md` says, with the routes and paths of the references the page needs.
 6. **Write the components** as those references say.
-7. **Install `@mostrajs/cms` in the storefront** when it renders rich text or links, as `references/setup.md`, "The package", says.
+7. **Install the packages in the storefront** when it renders rich text or links, as `references/setup.md`, "The packages", says.
 8. **Report** what the [Output format](#output-format) lists.
 
 ## Tutorials
@@ -60,6 +60,6 @@ Read the storefront before you ask, and ask only what the request and the code d
 The changed files of the storefront, uncommitted, and a short report:
 
 - the data functions and components you added or changed
-- the packages to install, such as `@mostrajs/cms`
+- the packages to install, such as `@mostrajs/cms` and `@mostrajs/rich-text-lexical`
 - the address to open, and what to publish in the Admin to see it
 - the options you chose without asking

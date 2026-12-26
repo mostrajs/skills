@@ -16,7 +16,7 @@ Any field can be `null`, a required one too. A collection without drafts checks 
 | `select`, `combobox` | the stored value, not its label |
 | `text_list`, a `combobox` with `multiple` | an array of strings |
 | `url` | the stored link |
-| `richtext` | a document in the plugin's rich text format |
+| `richtext` | a document in the format of the field's editor |
 | `media` | a media record, as `media.md` says |
 | `relationship` | an id, or an array of ids, as `relationships.md` says |
 
@@ -55,16 +55,16 @@ Return an empty list when the field is empty. The products of a category leave o
 
 ## Rich text
 
-A `richtext` field answers an object. Render it with the plugin's renderers, which check every link and escape every text:
+A `richtext` field answers an object in the format of its editor. Render it with the renderers of `@mostrajs/rich-text-lexical`, which check every link and escape every text:
 
-- **React,** a Server Component included: `<RichText value={page.body} />` from `@mostrajs/cms/shared/rich-text/renderers/react`. It works on React 18.3 and 19.
-- **Any other framework:** `formatHtml(page.body)` from `@mostrajs/cms/shared/rich-text` returns HTML that is safe to write as it is, such as with Astro's `set:html` or Vue's `v-html`. An empty value gives an empty text.
+- **React,** a Server Component included: `<RichText value={page.body} />` from `@mostrajs/rich-text-lexical/shared/renderers/react`. It works on React 18.3 and 19.
+- **Any other framework:** `formatHtml(page.body)` from `@mostrajs/rich-text-lexical/shared` returns HTML that is safe to write as it is, such as with Astro's `set:html` or Vue's `v-html`. An empty value gives an empty text.
 
 `components` on `RichText` replaces an element by its key, with the storefront's styles or its link component:
 
 ```tsx
 import Link from "next/link"
-import { RichText } from "@mostrajs/cms/shared/rich-text/renderers/react"
+import { RichText } from "@mostrajs/rich-text-lexical/shared/renderers/react"
 
 <RichText
   value={post.body}
@@ -78,4 +78,4 @@ import { RichText } from "@mostrajs/cms/shared/rich-text/renderers/react"
 
 The keys are `paragraph`, `heading`, `quote`, `list`, `listitem`, `link`, `linebreak`, `horizontalRule`, `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript` and `inlineCode`. A component gets `tag`, `attributes`, `children` and `node`. [Rendering rich text](https://mostrajs.com/docs/cms/rich-text/rendering.md) has the HTML options.
 
-**An unknown node** comes from a backend on a newer plugin than the storefront. The renderer writes its children and logs a warning. Update `@mostrajs/cms` in the storefront to render it.
+**An unknown node** comes from a backend on a newer version of the package than the storefront. The renderer writes its children and logs a warning. Update `@mostrajs/rich-text-lexical` in the storefront to render it.

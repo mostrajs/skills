@@ -48,4 +48,4 @@ An import is a script run with `npx medusa exec`, which calls the write workflow
 3. Save the relations in a second pass with `updateCmsDocumentWorkflow`, through the map of ids, as a document can point at one created later.
 4. Publish the documents that were live in the source with `publishCmsDocumentWorkflow`.
 
-Rich text must be in the plugin's format, a Lexical document with the features the field allows. [Rich text](https://mostrajs.com/docs/cms/rich-text.md) lists them. Run the import on a copy of the database first, and check a few documents in the Admin.
+Rich text must be in the format of the field's editor. For `@mostrajs/rich-text-lexical`, that is a Lexical document with the features the field allows. [Rich text](https://mostrajs.com/docs/cms/rich-text.md) lists them. Run the import on a copy of the database first, and check a few documents in the Admin.

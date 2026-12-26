@@ -54,13 +54,31 @@ A rule that reads several fields, such as a button label that needs a link, is a
 
 ## Rich text
 
-A `richtext` field holds a document in the plugin's format, which the storefront renders with the plugin's renderers. Its features set what the editor offers and what the server accepts:
+A `richtext` field needs an editor, which is a package of its own. Install `@mostrajs/rich-text-lexical` and set it in the config, for every `richtext` field:
+
+```ts
+// src/cms/config.ts
+import { defineConfig } from "@mostrajs/cms"
+import { lexicalEditor } from "@mostrajs/rich-text-lexical"
+
+export const cmsConfig = defineConfig({
+  // ...
+  editor: lexicalEditor(),
+})
+```
+
+- **Add `"@mostrajs/rich-text-lexical"` to `plugins`** in `medusa-config.ts`, beside `@mostrajs/cms`. Without it, the Admin shows `Unavailable: no editor named "lexical" is registered` in place of the field.
+- **A field's own `editor`** replaces the config's for that field.
+- **Without an editor,** the config is refused with `<field> is a richtext field without an editor`.
+- **Another editor has another format.** Never change the editor of a field that has documents without converting them.
+
+The field holds a document in the editor's format, which the storefront renders with the renderers of the same package. The `features` of `lexicalEditor` set what the editor offers and what the server accepts:
 
 - by default: bold, italic, underline, strikethrough, inline code, subscript, superscript, headings `h2` to `h4`, lists, quotes and links
-- `richText.features` at the config's root changes them for every field, and a field's own `features` for that field
+- `lexicalEditor({ features })` as the config's `editor` changes them for every field, and as a field's `editor` for that field
 - a list replaces the features it falls back to, the editor's tools included, and a function of `{ defaultFeatures, rootFeatures }` keeps them and changes a few
 
-[Rich text](https://mostrajs.com/docs/cms/rich-text.md) lists the feature factories, such as `HeadingFeature({ enabledHeadingSizes })` and `LinkFeature({ linkPolicy })`.
+[Rich text](https://mostrajs.com/docs/cms/rich-text.md) lists the feature factories, such as `HeadingFeature({ enabledHeadingSizes })` and `LinkFeature({ linkPolicy })`. Import them from `@mostrajs/rich-text-lexical`.
 
 ## Hints for the editor
 

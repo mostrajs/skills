@@ -6,6 +6,8 @@ How a project installs Mostra, and the rules every model and the config follow. 
 
 Install `@mostrajs/cms` with the project's package manager. The plugin adds no table for the content: the project keeps it in a module of its own.
 
+A project with `richtext` fields also installs the package of an editor, such as `@mostrajs/rich-text-lexical`. `fields.md`, "Rich text", says how to set it.
+
 ## The content module
 
 - **One module holds every model the config registers:** each collection, each block type and the area model, so that one service writes a whole document.
