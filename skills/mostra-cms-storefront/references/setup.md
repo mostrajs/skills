@@ -2,20 +2,21 @@
 
 How a storefront reads Mostra, and the rules every read follows. The other references cover one kind of content each and rely on these rules. The full text is in [Store API](https://mostrajs.com/docs/cms/store-api.md).
 
-## The package
+## The packages
 
-The storefront calls the Store API with Medusa's JS SDK, so it needs no Mostra package to read content. It installs `@mostrajs/cms` to render rich text and links, and imports only these entries:
+The storefront calls the Store API with Medusa's JS SDK, so it needs no Mostra package to read content. It installs `@mostrajs/cms` to render links, and `@mostrajs/rich-text-lexical` beside it to render rich text. It imports only these entries:
 
 | Entry | Holds |
 | --- | --- |
-| `@mostrajs/cms/shared/rich-text/renderers/react` | `RichText`, the React renderer |
-| `@mostrajs/cms/shared/rich-text` | `formatHtml`, the HTML renderer, and the rich text helpers |
+| `@mostrajs/rich-text-lexical/shared/renderers/react` | `RichText`, the React renderer |
+| `@mostrajs/rich-text-lexical/shared` | `formatHtml`, the HTML renderer, and the rich text helpers |
 | `@mostrajs/cms/shared` | `sanitizeUrl`, `normalizeSlug`, `escapeHtml` and the other helpers |
 
-- **Never import the package root,** `@mostrajs/cms`, in a storefront. It is the backend's.
-- **Every peer is optional,** so the storefront gets no Medusa package and no Admin library.
+- **Never import a package root,** `@mostrajs/cms` or `@mostrajs/rich-text-lexical`, in a storefront. It is the backend's.
+- **The renderers need `@mostrajs/cms`,** which holds the link checks. Every other peer is optional, so the storefront gets no Medusa package.
+- **Lexical is in `node_modules`, not in the bundle.** The entries above import none of it.
 - **The entries need TypeScript 5.0 or later,** with `moduleResolution` set to `bundler`, `node16` or `nodenext`.
-- **Keep the storefront's version close to the backend's,** so the renderers know every rich text node the backend stores.
+- **Keep the storefront's versions close to the backend's,** so the renderers know every rich text node the backend stores.
 
 ## The client
 
