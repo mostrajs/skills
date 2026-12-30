@@ -22,7 +22,7 @@ Any field can be `null`, a required one too. A collection without drafts checks 
 
 - **Text** comes as the editor wrote it, `<` included. Let the framework escape it, as React does, and never write it as HTML.
 - **A `select` or a `combobox`** answers its value, so map the value to the text the storefront shows.
-- **A date** is formatted in the shopper's language by the storefront.
+- **A date** is formatted by the storefront, in the shopper's language and the editors' time zone, such as `new Date(post.published_on).toLocaleDateString("en", { timeZone: "Europe/Warsaw" })`. The Admin saves midnight in the editor's time zone, so a server in UTC can show the day before.
 
 ## Links
 

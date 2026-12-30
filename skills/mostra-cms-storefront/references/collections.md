@@ -60,18 +60,21 @@ The list route filters by the fields the backend marks `store: { filterable: tru
 | `date` | a date, an array, or an object of operators | have the date, or one in the range |
 
 ```ts
-// the featured posts published in October
+// the featured posts published in October, with editors in Warsaw
 const { documents } = await sdk.client.fetch<{ documents: Post[] }>("/store/cms/post", {
   query: {
     featured: true,
-    published_on: { $gte: "2026-10-01", $lt: "2026-11-01" },
+    published_on: {
+      $gte: "2026-10-01T00:00:00+02:00",
+      $lt: "2026-11-01T00:00:00+01:00",
+    },
   },
 })
 ```
 
 - **Every parameter applies,** so several filters narrow the list together.
 - **An array matches any value.** A comma does not split a value: `?labels=salt,pepper` looks for the label `salt,pepper`.
-- **A date** takes `$eq`, `$ne`, `$in`, `$nin`, `$gt`, `$gte`, `$lt` and `$lte`, and compares a date as the start of its day. Give a range to list one day or one month.
+- **A date** takes `$eq`, `$ne`, `$in`, `$nin`, `$gt`, `$gte`, `$lt` and `$lte`. The Admin saves it as midnight in the time zone of the editor's browser, so to list one day or one month, give a range with the offset of the editors' time zone. The offset changes with the clocks, so compute it with a time zone library when the range is dynamic. Ask the user for the time zone when the project does not say it.
 - **`$or`** and **`$and`** take an array of objects of the same parameters, one level deep. `$and` with two values of a `manyToMany` lists the documents that hold both.
 - **No filter shows a draft.** `mostra_status` and `deleted_at` are not parameters.
 
